@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário Participativo — Habitação, Bem-Estar e Modos de Morar</title>
+<style>
+  :root {
+    --verde: #2d6a4f;
+    --verde-claro: #40916c;
+    --verde-fundo: #d8f3dc;
+    --amarelo: #f4a261;
+    --cinza: #f1f5f2;
+    --texto: #1b2c22;
+    --borda: #b7d9c2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #e9f5ee;
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  header {
+    background: var(--verde);
+    color: white;
+    padding: 32px 24px 24px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  header h2 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    opacity: 0.88;
+    margin-bottom: 20px;
+  }
+
+  .researcher {
+    background: rgba(255,255,255,0.13);
+    border-radius: 10px;
+    display: inline-block;
+    padding: 12px 24px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  .researcher strong { font-size: 1rem; }
+
+  .researcher a { color: #b7e4c7; text-decoration: none; }
+
+  .progress-bar-container {
+    background: #b7d9c2;
+    height: 8px;
+    border-radius: 0;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--amarelo);
+    border-radius: 0 4px 4px 0;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--verde);
+    padding: 6px 0 2px;
+    font-weight: 600;
+  }
+
+  .apresentacao {
+    background: white;
+    border-left: 5px solid var(--verde-claro);
+    margin: 24px auto;
+    max-width: 780px;
+    padding: 20px 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+
+  .apresentacao h3 {
+    color: var(--verde);
+    margin-bottom: 10px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .apresentacao ul {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+
+  .apresentacao ul li { margin-bottom: 4px; }
+
+  .form-container {
+    max-width: 780px;
+    margin: 0 auto 40px;
+    padding: 0 16px;
+  }
+
+  .bloco {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+
+  .bloco-header {
+    background: var(--verde);
+    color: white;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  .bloco-header .toggle-icon {
+    font-size: 1.1rem;
+    transition: transform 0.3s;
+  }
+
+  .bloco-header.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+  }
+
+  .bloco-body {
+    padding: 20px;
+  }
+
+  .bloco-body.hidden {
+    display: none;
+  }
+
+  .questao {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--borda);
+  }
+
+  .questao:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .questao-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--texto);
+    display: flex;
+    gap: 8px;
+  }
+
+  .questao-num {
+    background: var(--verde-claro);
+    color: white;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .exemplos {
+    font-size: 0.83rem;
+    color: #5a7a63;
+    background: var(--cinza);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .exemplos ul {
+    padding-left: 16px;
+    margin-top: 4px;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1.5px solid var(--borda);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 0.93rem;
+    color: var(--texto);
+    background: #fafdfa;
+    transition: border-color 0.2s;
+    font-family: inherit;
+    resize: vertical;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    background: white;
+  }
+
+  textarea { min-height: 70px; }
+
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .radio-group label, .check-group label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1.5px solid var(--borda);
+    background: #fafdfa;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .radio-group label:hover, .check-group label:hover {
+    background: var(--verde-fundo);
+    border-color: var(--verde-claro);
+  }
+
+  .radio-group input, .check-group input {
+    margin-top: 2px;
+    accent-color: var(--verde-claro);
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  .radio-group label.selected, .check-group label.selected {
+    background: var(--verde-fundo);
+    border-color: var(--verde-claro);
+  }
+
+  .sub-input {
+    margin-top: 8px;
+  }
+
+  .sub-input label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--verde);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .btn-area {
+    text-align: center;
+    margin: 32px 0 8px;
+  }
+
+  .btn-submit {
+    background: var(--verde);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 10px rgba(45,106,79,0.3);
+  }
+
+  .btn-submit:hover { background: var(--verde-claro); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .btn-print {
+    background: white;
+    color: var(--verde);
+    border: 2px solid var(--verde);
+    padding: 12px 30px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: background 0.2s;
+  }
+
+  .btn-print:hover { background: var(--verde-fundo); }
+
+  #success-msg {
+    display: none;
+    background: #d8f3dc;
+    border: 2px solid var(--verde-claro);
+    color: var(--verde);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px auto;
+    max-width: 780px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  footer {
+    background: var(--verde);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 18px;
+    font-size: 0.82rem;
+    margin-top: 20px;
+  }
+
+  footer strong { color: white; }
+
+  .aviso-indigena {
+    background: #fff8e1;
+    border-left: 5px solid #f4a261;
+    max-width: 780px;
+    margin: 0 auto 24px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #5a3e1b;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+
+  .aviso-indigena strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    color: #7a4a10;
+  }
+
+  @media print {
+    header, .btn-area, footer, .progress-bar-container, .progress-label { }
+    .bloco-body.hidden { display: block !important; }
+    body { background: white; }
+    .bloco { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.1rem; }
+    .bloco-body { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Questionário Participativo</h1>
+  <h2>Habitação, Bem-Estar e Modos de Morar</h2>
+  <div class="researcher">
+    <strong>Patrícia Waldow Meireles</strong><br>
+    Arquiteta e Urbanista<br>
+    <a href="mailto:patricia.waldow@gmail.com">patricia.waldow@gmail.com</a> &nbsp;|&nbsp; WhatsApp: (65) 99653-5668
+  </div>
+</header>
+
+<div class="progress-bar-container">
+  <div class="progress-bar" id="progress-bar"></div>
+</div>
+<div class="progress-label" id="progress-label">0 de 47 questões respondidas</div>
+
+<div class="aviso-indigena">
+  <strong>⚠ Público-alvo desta pesquisa</strong>
+  Este questionário é destinado a membros de <strong>comunidades indígenas localizadas no Bioma Amazônico ou na Amazônia Legal</strong>. Se você pertence a uma dessas comunidades, sua participação é muito bem-vinda e fundamental para este estudo. As informações coletadas serão utilizadas exclusivamente para fins acadêmicos e de pesquisa, com total respeito à cultura e ao modo de vida de cada povo.
+</div>
+
+<div class="apresentacao" style="max-width:780px;margin:24px auto;">
+  <h3>Apresentação</h3>
+  <p>Estamos desenvolvendo estudos para futuras habitações que respeitem a cultura, o modo de vida, o território e as necessidades da comunidade.</p>
+  <p style="margin-top:8px;"><strong>Não existem respostas certas ou erradas.</strong> Queremos compreender:</p>
+  <ul>
+    <li>como as famílias vivem;</li>
+    <li>o que funciona bem hoje;</li>
+    <li>o que poderia melhorar;</li>
+    <li>quais aspectos culturais devem ser preservados;</li>
+    <li>quais tecnologias poderiam ou não ser incorporadas.</li>
+  </ul>
+</div>
+
+<form id="questionario" class="form-container" onsubmit="return enviarFormulario(event)">
+
+  <!-- IDENTIFICAÇÃO -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Identificação do Respondente
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label">Nome</div>
+        <input type="text" name="id_nome" placeholder="Seu nome completo..." oninput="atualizarProgresso()">
+      </div>
+
+      <div class="questao">
+        <div class="questao-label">Idade</div>
+        <input type="text" name="id_idade" placeholder="Sua idade..." oninput="atualizarProgresso()">
+      </div>
+
+      <div class="questao">
+        <div class="questao-label">Comunidade</div>
+        <input type="text" name="id_comunidade" placeholder="Nome da sua comunidade..." oninput="atualizarProgresso()">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 1 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 1 — Sobre a Família
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">1</span> Quantas pessoas moram nesta casa?</div>
+        <input type="text" name="q1" placeholder="Sua resposta..." oninput="atualizarProgresso()">
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">2</span> Quem mora na casa?</div>
+        <div class="radio-group">
+          <label><input type="radio" name="q2" value="Casal" onchange="marcarSelecionado(this)"> Casal</label>
+          <label><input type="radio" name="q2" value="Casal e filhos" onchange="marcarSelecionado(this)"> Casal e filhos</label>
+          <label><input type="radio" name="q2" value="Avós, pais e filhos" onchange="marcarSelecionado(this)"> Avós, pais e filhos</label>
+          <label><input type="radio" name="q2" value="Outros parentes" onchange="marcarSelecionado(this)"> Outros parentes</label>
+          <label><input type="radio" name="q2" value="Outro" onchange="marcarSelecionado(this)"> Outro</label>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">3</span> Existem épocas do ano em que mais pessoas ficam na casa?</div>
+        <div class="exemplos">Exemplos: durante festas tradicionais, quando familiares visitam, durante a época da colheita.</div>
+        <textarea name="q3" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">4</span> A família pretende crescer nos próximos anos?</div>
+        <div class="radio-group">
+          <label><input type="radio" name="q4" value="Sim" onchange="marcarSelecionado(this)"> Sim</label>
+          <label><input type="radio" name="q4" value="Não" onchange="marcarSelecionado(this)"> Não</label>
+          <label><input type="radio" name="q4" value="Não sabe" onchange="marcarSelecionado(this)"> Não sabe</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 2 — Vida Cotidiana
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">5</span> Quais atividades acontecem diariamente na casa? <em style="font-weight:400;font-size:0.85rem;">(Marque todas as que se aplicam)</em></div>
+        <div class="check-group">
+          <label><input type="checkbox" name="q5" value="Dormir" onchange="marcarSelecionadoCheck(this)"> Dormir</label>
+          <label><input type="checkbox" name="q5" value="Cozinhar" onchange="marcarSelecionadoCheck(this)"> Cozinhar</label>
+          <label><input type="checkbox" name="q5" value="Fazer artesanato" onchange="marcarSelecionadoCheck(this)"> Fazer artesanato</label>
+          <label><input type="checkbox" name="q5" value="Estudar" onchange="marcarSelecionadoCheck(this)"> Estudar</label>
+          <label><input type="checkbox" name="q5" value="Receber visitas" onchange="marcarSelecionadoCheck(this)"> Receber visitas</label>
+          <label><input type="checkbox" name="q5" value="Trabalhar" onchange="marcarSelecionadoCheck(this)"> Trabalhar</label>
+          <label><input type="checkbox" name="q5" value="Guardar ferramentas" onchange="marcarSelecionadoCheck(this)"> Guardar ferramentas</label>
+          <label><input type="checkbox" name="q5" value="Preparar alimentos" onchange="marcarSelecionadoCheck(this)"> Preparar alimentos</label>
+          <label><input type="checkbox" name="q5" value="Outra" onchange="marcarSelecionadoCheck(this)"> Outra</label>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">6</span> Onde as pessoas passam mais tempo durante o dia?</div>
+        <div class="exemplos">Exemplos: na varanda, na cozinha, no terreiro, debaixo das árvores, em um espaço comunitário.</div>
+        <textarea name="q6" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">7</span> Quais atividades acontecem principalmente fora da casa?</div>
+        <div class="exemplos">Exemplos: preparar peixe, fazer artesanato, reuniões familiares, trabalhos agrícolas, brincadeiras das crianças.</div>
+        <textarea name="q7" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 3 — Casa e Território
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">8</span> O que é importante ficar próximo da casa? <em style="font-weight:400;font-size:0.85rem;">(Marque os principais)</em></div>
+        <div class="check-group">
+          <label><input type="checkbox" name="q8" value="Rio" onchange="marcarSelecionadoCheck(this)"> Rio</label>
+          <label><input type="checkbox" name="q8" value="Igarapé" onchange="marcarSelecionadoCheck(this)"> Igarapé</label>
+          <label><input type="checkbox" name="q8" value="Roça" onchange="marcarSelecionadoCheck(this)"> Roça</label>
+          <label><input type="checkbox" name="q8" value="Mata" onchange="marcarSelecionadoCheck(this)"> Mata</label>
+          <label><input type="checkbox" name="q8" value="Terreiro" onchange="marcarSelecionadoCheck(this)"> Terreiro</label>
+          <label><input type="checkbox" name="q8" value="Escola" onchange="marcarSelecionadoCheck(this)"> Escola</label>
+          <label><input type="checkbox" name="q8" value="Centro comunitário" onchange="marcarSelecionadoCheck(this)"> Centro comunitário</label>
+          <label><input type="checkbox" name="q8" value="Outro" onchange="marcarSelecionadoCheck(this)"> Outro</label>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">9</span> Existem lugares que devem ser vistos da casa?</div>
+        <div class="exemplos">Exemplos: o rio, a chegada principal, a área das crianças, a casa de parentes.</div>
+        <textarea name="q9" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">10</span> Existem lugares que precisam ficar mais reservados?</div>
+        <div class="exemplos">Exemplos: espaços de banho, locais de preparação de alimentos, áreas familiares.</div>
+        <textarea name="q10" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 4 — Conforto e Clima
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">11</span> O que mais incomoda hoje na casa? <em style="font-weight:400;font-size:0.85rem;">(Marque o que acontece)</em></div>
+        <div class="check-group">
+          <label><input type="checkbox" name="q11" value="Calor" onchange="marcarSelecionadoCheck(this)"> Calor</label>
+          <label><input type="checkbox" name="q11" value="Chuva" onchange="marcarSelecionadoCheck(this)"> Chuva</label>
+          <label><input type="checkbox" name="q11" value="Umidade" onchange="marcarSelecionadoCheck(this)"> Umidade</label>
+          <label><input type="checkbox" name="q11" value="Mosquitos" onchange="marcarSelecionadoCheck(this)"> Mosquitos</label>
+          <label><input type="checkbox" name="q11" value="Falta de ventilação" onchange="marcarSelecionadoCheck(this)"> Falta de ventilação</label>
+          <label><input type="checkbox" name="q11" value="Barulho" onchange="marcarSelecionadoCheck(this)"> Barulho</label>
+          <label><input type="checkbox" name="q11" value="Outro" onchange="marcarSelecionadoCheck(this)"> Outro</label>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">12</span> Em qual período do dia a casa fica mais desconfortável?</div>
+        <div class="exemplos">Exemplos: durante a tarde, durante a noite, durante a chuva.</div>
+        <textarea name="q12" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">13</span> Onde o vento é mais agradável?</div>
+        <div class="exemplos">Exemplos: na varanda, debaixo das árvores, em determinado lado da casa.</div>
+        <textarea name="q13" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">14</span> Existem espaços muito quentes?</div>
+        <div class="exemplos">Exemplos: cozinha, quartos, área sob cobertura metálica.</div>
+        <textarea name="q14" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 5 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 5 — Bem-Estar e Sensações
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">15</span> Em qual lugar você sente mais tranquilidade?</div>
+        <div class="exemplos">Exemplos: na rede, na varanda, próximo ao rio, embaixo de uma árvore.</div>
+        <textarea name="q15" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">16</span> O que faz um espaço ser agradável para você?</div>
+        <div class="exemplos">Exemplos: ter sombra, receber vento, estar perto da família, ser silencioso, ter vista para a natureza.</div>
+        <textarea name="q16" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">17</span> Onde você prefere descansar?</div>
+        <div class="exemplos">Exemplos: rede na varanda, quarto, espaço externo sombreado.</div>
+        <textarea name="q17" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">18</span> Existe algum lugar que causa desconforto ou estresse?</div>
+        <div class="exemplos">Exemplos: local muito quente, local escuro, local com muitos insetos, local barulhento.</div>
+        <textarea name="q18" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 6 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 6 — Segurança e Privacidade
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">19</span> O que faz você se sentir seguro em sua casa?</div>
+        <div class="exemplos">Exemplos: estar próximo da família, conseguir ver quem chega, ter iluminação, estar perto dos vizinhos.</div>
+        <textarea name="q19" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">20</span> Em quais situações a casa não protege adequadamente?</div>
+        <div class="exemplos">Exemplos: chuvas fortes, ventos, insetos, animais, falta de privacidade.</div>
+        <textarea name="q20" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">21</span> Existem atividades que precisam acontecer em espaços mais reservados?</div>
+        <div class="exemplos">Exemplos: dormir, cuidar de crianças, banho, conversas familiares.</div>
+        <textarea name="q21" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 7 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 7 — Encontros e Vida Comunitária
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">22</span> A família costuma receber visitantes?</div>
+        <div class="radio-group">
+          <label><input type="radio" name="q22" value="Frequentemente" onchange="marcarSelecionado(this)"> Frequentemente</label>
+          <label><input type="radio" name="q22" value="Às vezes" onchange="marcarSelecionado(this)"> Às vezes</label>
+          <label><input type="radio" name="q22" value="Raramente" onchange="marcarSelecionado(this)"> Raramente</label>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">23</span> Onde acontecem os encontros e conversas?</div>
+        <div class="exemplos">Exemplos: varanda, terreiro, cozinha, espaço comunitário.</div>
+        <textarea name="q23" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">24</span> A casa deve ajudar a receber reuniões e encontros?</div>
+        <div class="radio-group">
+          <label><input type="radio" name="q24" value="Sim" onchange="marcarSelecionado(this)"> Sim</label>
+          <label><input type="radio" name="q24" value="Não" onchange="marcarSelecionado(this)"> Não</label>
+          <label><input type="radio" name="q24" value="Depende" onchange="marcarSelecionado(this)"> Depende</label>
+        </div>
+        <div class="sub-input" style="margin-top:10px;">
+          <label>Explique:</label>
+          <textarea name="q24_explica" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 8 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 8 — Identidade Cultural
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">25</span> O que faz uma casa parecer uma casa da sua comunidade?</div>
+        <div class="exemplos">Exemplos: tipo de cobertura, forma de construir, espaço coletivo, uso da madeira, relação com o terreiro.</div>
+        <textarea name="q25" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">26</span> O que não pode faltar em uma nova habitação?</div>
+        <div class="exemplos">Exemplos: varanda, espaço para redes, área de preparo de alimentos, espaço externo coberto.</div>
+        <textarea name="q26" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">27</span> O que poderia mudar sem problemas?</div>
+        <div class="exemplos">Exemplos: tipo de cobertura, material da estrutura, tipo de piso.</div>
+        <textarea name="q27" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">28</span> O que jamais deveria mudar?</div>
+        <div class="exemplos">Exemplos: forma de receber pessoas, relação com o território, espaços coletivos, organização familiar.</div>
+        <textarea name="q28" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 9 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 9 — Construção e Materiais
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">29</span> Quem normalmente constrói as casas? <em style="font-weight:400;font-size:0.85rem;">(Marque todas as que se aplicam)</em></div>
+        <div class="check-group">
+          <label><input type="checkbox" name="q29" value="Família" onchange="marcarSelecionadoCheck(this)"> Família</label>
+          <label><input type="checkbox" name="q29" value="Mutirão" onchange="marcarSelecionadoCheck(this)"> Mutirão</label>
+          <label><input type="checkbox" name="q29" value="Comunidade" onchange="marcarSelecionadoCheck(this)"> Comunidade</label>
+          <label><input type="checkbox" name="q29" value="Equipe externa" onchange="marcarSelecionadoCheck(this)"> Equipe externa</label>
+          <label><input type="checkbox" name="q29" value="Outro" onchange="marcarSelecionadoCheck(this)"> Outro</label>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">30</span> Quais materiais são mais usados atualmente?</div>
+        <textarea name="q30" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">31</span> Por que esses materiais são usados?</div>
+        <div class="exemplos">Exemplos: porque existem na região, porque são mais baratos, porque fazem parte da tradição, porque são mais duráveis.</div>
+        <textarea name="q31" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">32</span> Quais são os maiores problemas das construções atuais?</div>
+        <div class="exemplos">Exemplos: madeira apodrece rápido, cobertura precisa de manutenção, casa esquenta muito, falta espaço.</div>
+        <textarea name="q32" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">33</span> Quais partes exigem mais manutenção?</div>
+        <div class="exemplos">Exemplos: cobertura, piso, estrutura, fechamentos.</div>
+        <textarea name="q33" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">34</span> Existem materiais tradicionais que hoje são difíceis de conseguir?</div>
+        <div class="exemplos">Exemplos: certas madeiras, certos tipos de palha, bambu.</div>
+        <textarea name="q34" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">35</span> Por que ficou difícil obter esses materiais?</div>
+        <div class="exemplos">Exemplos: escassez, distância, restrições ambientais, custo.</div>
+        <textarea name="q35" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 10 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 10 — Novas Tecnologias
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">36</span> Se uma nova tecnologia deixasse a casa mais durável, você aceitaria utilizá-la?</div>
+        <div class="radio-group">
+          <label><input type="radio" name="q36" value="Sim" onchange="marcarSelecionado(this)"> Sim</label>
+          <label><input type="radio" name="q36" value="Talvez" onchange="marcarSelecionado(this)"> Talvez</label>
+          <label><input type="radio" name="q36" value="Não" onchange="marcarSelecionado(this)"> Não</label>
+        </div>
+        <div class="sub-input" style="margin-top:10px;">
+          <label>Por quê?</label>
+          <div class="exemplos">Exemplos: reduz manutenção, é mais resistente, não combina com a cultura.</div>
+          <textarea name="q36_porq" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">37</span> Se a aparência e o modo de uso fossem preservados, uma estrutura industrializada seria aceita?</div>
+        <div class="radio-group">
+          <label><input type="radio" name="q37" value="Sim" onchange="marcarSelecionado(this)"> Sim</label>
+          <label><input type="radio" name="q37" value="Talvez" onchange="marcarSelecionado(this)"> Talvez</label>
+          <label><input type="radio" name="q37" value="Não" onchange="marcarSelecionado(this)"> Não</label>
+        </div>
+        <div class="sub-input" style="margin-top:10px;">
+          <label>Por quê?</label>
+          <textarea name="q37_porq" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+        </div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">38</span> O que é mais importante preservar? <em style="font-weight:400;font-size:0.85rem;">(Escolha até três)</em></div>
+        <div class="check-group" id="q38-group">
+          <label><input type="checkbox" name="q38" value="Aparência" onchange="limitarSelecao(this,'q38',3)"> Aparência</label>
+          <label><input type="checkbox" name="q38" value="Forma da cobertura" onchange="limitarSelecao(this,'q38',3)"> Forma da cobertura</label>
+          <label><input type="checkbox" name="q38" value="Materiais naturais" onchange="limitarSelecao(this,'q38',3)"> Materiais naturais</label>
+          <label><input type="checkbox" name="q38" value="Processo coletivo de construção" onchange="limitarSelecao(this,'q38',3)"> Processo coletivo de construção</label>
+          <label><input type="checkbox" name="q38" value="Espaços de convivência" onchange="limitarSelecao(this,'q38',3)"> Espaços de convivência</label>
+          <label><input type="checkbox" name="q38" value="Relação com o território" onchange="limitarSelecao(this,'q38',3)"> Relação com o território</label>
+          <label><input type="checkbox" name="q38" value="Técnicas tradicionais" onchange="limitarSelecao(this,'q38',3)"> Técnicas tradicionais</label>
+          <label><input type="checkbox" name="q38" value="Outro" onchange="limitarSelecao(this,'q38',3)"> Outro</label>
+        </div>
+        <div style="font-size:0.8rem;color:#888;margin-top:6px;" id="q38-aviso"></div>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">39</span> Quais materiais novos já foram utilizados pela comunidade?</div>
+        <div class="exemplos">Exemplos: telha metálica, concreto, estrutura metálica, placas industrializadas.</div>
+        <textarea name="q39" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">40</span> Como foi a experiência com esses materiais?</div>
+        <div class="exemplos">Exemplos: duraram mais, esquentaram demais, foram bem aceitos, foram rejeitados.</div>
+        <textarea name="q40" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 11 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 11 — Sistemas Construtivos
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">41</span> Quais partes da casa poderiam chegar prontas?</div>
+        <div class="exemplos">Exemplos: estrutura, banheiro, cobertura, piso.</div>
+        <textarea name="q41" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">42</span> Quais partes deveriam ser feitas pela própria comunidade?</div>
+        <div class="exemplos">Exemplos: fechamentos, acabamentos, cobertura, espaços externos.</div>
+        <textarea name="q42" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">43</span> A participação da comunidade na construção é importante? Por quê?</div>
+        <div class="exemplos">Exemplos: gera conhecimento, fortalece a comunidade, reduz custos, faz parte da tradição.</div>
+        <textarea name="q43" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOCO 12 -->
+  <div class="bloco">
+    <div class="bloco-header" onclick="toggleBloco(this)">
+      Bloco 12 — Futuro
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bloco-body">
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">44</span> Como você imagina as casas da comunidade daqui a 20 anos?</div>
+        <div class="exemplos">Exemplos: mais resistentes, maiores, com energia solar, mantendo a mesma organização espacial.</div>
+        <textarea name="q44" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">45</span> O que deve permanecer igual?</div>
+        <div class="exemplos">Exemplos: forma de viver, espaços coletivos, relação com o território.</div>
+        <textarea name="q45" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">46</span> O que deveria melhorar?</div>
+        <div class="exemplos">Exemplos: conforto térmico, durabilidade, saneamento, proteção contra chuva.</div>
+        <textarea name="q46" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+      <div class="questao">
+        <div class="questao-label"><span class="questao-num">47</span> Existe algo importante que não perguntamos?</div>
+        <div class="exemplos">Exemplos: espaços para atividades culturais, necessidades específicas da comunidade, questões de mobilidade, questões relacionadas à construção.</div>
+        <textarea name="q47" placeholder="Sua resposta..." oninput="atualizarProgresso()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="btn-area">
+    <button type="submit" class="btn-submit">Enviar Respostas</button>
+    <button type="button" class="btn-print" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+
+</form>
+
+<div id="success-msg">
+  ✅ Respostas registradas com sucesso! Obrigada pela sua participação.<br>
+  <small>Patrícia Waldow Meireles — patricia.waldow@gmail.com</small>
+</div>
+
+<footer>
+  <strong>Patrícia Waldow Meireles</strong> — Arquiteta e Urbanista<br>
+  patricia.waldow@gmail.com &nbsp;|&nbsp; WhatsApp: (65) 99653-5668
+</footer>
+
+<script>
+  const TOTAL = 47;
+
+  function toggleBloco(header) {
+    const body = header.nextElementSibling;
+    body.classList.toggle('hidden');
+    header.classList.toggle('collapsed');
+  }
+
+  function marcarSelecionado(input) {
+    const grupo = input.closest('.radio-group');
+    grupo.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+    input.closest('label').classList.add('selected');
+    atualizarProgresso();
+  }
+
+  function marcarSelecionadoCheck(input) {
+    if (input.checked) {
+      input.closest('label').classList.add('selected');
+    } else {
+      input.closest('label').classList.remove('selected');
+    }
+    atualizarProgresso();
+  }
+
+  function limitarSelecao(input, name, max) {
+    const checks = document.querySelectorAll(`input[name="${name}"]`);
+    const marcados = Array.from(checks).filter(c => c.checked);
+    const aviso = document.getElementById(name.replace('q','q') + '-aviso') || document.getElementById('q38-aviso');
+    if (marcados.length > max) {
+      input.checked = false;
+      input.closest('label').classList.remove('selected');
+      if (aviso) aviso.textContent = `Escolha no máximo ${max} opções.`;
+    } else {
+      marcarSelecionadoCheck(input);
+      if (aviso) aviso.textContent = marcados.length > 0 ? `${Math.min(marcados.length, max)} de ${max} selecionados` : '';
+    }
+  }
+
+  function atualizarProgresso() {
+    let respondidas = 0;
+    const form = document.getElementById('questionario');
+
+    // Textos e textareas
+    form.querySelectorAll('input[type="text"], textarea').forEach(el => {
+      if (el.value.trim() !== '') respondidas++;
+    });
+
+    // Radio groups (conta grupo, não input)
+    const radioGroups = new Set();
+    form.querySelectorAll('input[type="radio"]').forEach(r => radioGroups.add(r.name));
+    radioGroups.forEach(name => {
+      if (form.querySelector(`input[name="${name}"]:checked`)) respondidas++;
+    });
+
+    // Checkbox groups
+    const checkGroups = new Set();
+    form.querySelectorAll('input[type="checkbox"]').forEach(c => checkGroups.add(c.name));
+    checkGroups.forEach(name => {
+      if (form.querySelector(`input[name="${name}"]:checked`)) respondidas++;
+    });
+
+    const pct = Math.min(100, Math.round((respondidas / TOTAL) * 100));
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = `${respondidas} de ${TOTAL} questões respondidas (${pct}%)`;
+  }
+
+  // ⚙️ Cole aqui a URL do seu Google Apps Script após publicá-lo
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjvV-eipIBI9zE3hZuZKdSu_7SIdiJlq7d3MnOnCyRsNL2X_w6sXBgItnRJ9IwU8re/exec';
+
+  function coletarRespostas() {
+    const form = document.getElementById('questionario');
+    const data = { timestamp: new Date().toISOString() };
+
+    // Textos e textareas
+    form.querySelectorAll('input[type="text"], textarea').forEach(el => {
+      if (el.name) data[el.name] = el.value.trim();
+    });
+
+    // Radios
+    const radioGroups = new Set();
+    form.querySelectorAll('input[type="radio"]').forEach(r => radioGroups.add(r.name));
+    radioGroups.forEach(name => {
+      const checked = form.querySelector(`input[name="${name}"]:checked`);
+      data[name] = checked ? checked.value : '';
+    });
+
+    // Checkboxes (agrupa múltiplos valores)
+    const checkGroups = new Set();
+    form.querySelectorAll('input[type="checkbox"]').forEach(c => checkGroups.add(c.name));
+    checkGroups.forEach(name => {
+      const vals = Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(c => c.value);
+      data[name] = vals.join(', ');
+    });
+
+    return data;
+  }
+
+  function enviarFormulario(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    const data = coletarRespostas();
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'COLE_AQUI_A_URL_DO_SEU_APPS_SCRIPT') {
+      // Modo de teste: exibe confirmação sem enviar
+      mostrarSucesso();
+      return;
+    }
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(() => mostrarSucesso())
+    .catch(() => {
+      btn.disabled = false;
+      btn.textContent = 'Enviar Respostas';
+      alert('Ocorreu um erro ao enviar. Verifique sua conexão e tente novamente.');
+    });
+  }
+
+  function mostrarSucesso() {
+    document.getElementById('questionario').style.display = 'none';
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
